@@ -1,38 +1,54 @@
-.App {
-  text-align: center;
+body {
+  font-family: 'Inter', Arial, sans-serif;
+  background: #f8f8ff;
 }
-
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+.inkle-table-card {
+  background: #fff;
+  border-radius: 1rem;
+  box-shadow: 0 2px 32px 0 rgba(94, 92, 230, 0.14);
+  padding: 2.5rem 2rem 2rem 2rem;
+  margin-top: 2.5rem;
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
 }
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+.inkle-header {
+  color: #6b44df;
+  font-weight: 700;
 }
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+.inkle-table th,
+.inkle-table td {
+  vertical-align: middle;
 }
-
-.App-link {
-  color: #61dafb;
+.inkle-table th {
+  background: #f4f2fb;
+  color: #6b44df;
+  font-weight: 700;
+  border-bottom: 2px solid #dbd4f6;
 }
-
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.inkle-edit-btn {
+  background: #6b44df;
+  color: #fff;
+  font-weight: 600;
+  border-radius: 6px;
+  border: none;
+  padding: 0.35rem 1.2rem;
+  transition: background 0.18s;
+}
+.inkle-edit-btn:hover {
+  background: #8250ea;
+  color: #fff;
+}
+.inkle-modal-header {
+  background: #6b44df;
+  color: #fff;
+  border-radius: .6rem .6rem 0 0;
+  padding: 1.1rem 1.5rem;
+}
+.inkle-modal-content {
+  border-radius: .6rem;
+}
+.inkle-title {
+  font-weight: 700;
+  font-size: 2.2rem;
 }
