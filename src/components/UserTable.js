@@ -9,12 +9,16 @@ import {
 
 const columnHelper = createColumnHelper();
 
-function UserTable({ data, onEdit, pageSizeOptions = [5, 10, 20], defaultPageSize = 5 }) {
-  // State for pagination
-  const [pagination, setPagination] = React.useState({
-    pageIndex: 0,
-    pageSize: defaultPageSize,
-  });
+function UserTable({
+  data,
+  onEdit,
+  pageSizeOptions = [5, 10, 20],
+  defaultPageSize = 5,
+  controlledPageIndex,
+  setControlledPageIndex
+}) {
+  // Pagination state is controlled by App component!
+  const [pageSize, setPageSize] = React.useState(defaultPageSize);
 
   const columns = React.useMemo(
     () => [
@@ -41,15 +45,28 @@ function UserTable({ data, onEdit, pageSizeOptions = [5, 10, 20], defaultPageSiz
     [onEdit]
   );
 
+  const pagination = React.useMemo(
+    () => ({
+      pageIndex: controlledPageIndex,
+      pageSize,
+    }),
+    [controlledPageIndex, pageSize]
+  );
+
   const table = useReactTable({
     data,
     columns,
-    pageCount: Math.ceil(data.length / pagination.pageSize),
-    state: { pagination },
-    onPaginationChange: setPagination,
     getCoreRowModel: getCoreRowModel(),
     getPaginationRowModel: getPaginationRowModel(),
-    manualPagination: false, // Client-side
+    pageCount: Math.max(1, Math.ceil(data.length / pageSize)),
+    state: { pagination },
+    manualPagination: false,
+    onPaginationChange: updater => {
+      const updated =
+        typeof updater === "function" ? updater(pagination) : updater;
+      setControlledPageIndex(updated.pageIndex);
+      setPageSize(updated.pageSize || pageSize);
+    },
   });
 
   return (
@@ -60,14 +77,12 @@ function UserTable({ data, onEdit, pageSizeOptions = [5, 10, 20], defaultPageSiz
           <select
             className="form-select d-inline-block"
             style={{ width: "auto" }}
-            value={pagination.pageSize}
-            onChange={e =>
-              setPagination(old => ({
-                ...old,
-                pageIndex: 0, // reset to first page
-                pageSize: Number(e.target.value)
-              }))
-            }
+            value={table.getState().pagination.pageSize}
+            onChange={e => {
+              setPageSize(Number(e.target.value));
+              // Reset to page 0 when page size changes
+              setControlledPageIndex(0);
+            }}
           >
             {pageSizeOptions.map(opt => (
               <option key={opt} value={opt}>{opt}</option>
